@@ -5,6 +5,7 @@ import Constants from 'expo-constants';
 import { Screen } from '../../src/components/layout/Screen';
 import { BrandIcon } from '../../src/components/brand/Brand';
 import { AppText, Button, Card, Chip, ChoiceGroup } from '../../src/components/ui';
+import { LiveActivitySetting } from '../../src/features/widgets/LiveActivitySetting';
 import { SettingsRow, Toggle } from '../../src/features/settings/SettingsRow';
 import { KerahatDurationSettings } from '../../src/features/settings/KerahatDurationSettings';
 import { TimeVisibilitySettings } from '../../src/features/settings/TimeVisibilitySettings';
@@ -166,6 +167,7 @@ export default function Settings() {
             subtitle="Namaz vaxtında və əvvəl, kərahətdən əvvəl xatırlatmalar"
             onPress={() => router.push('/reminders')}
           />
+          {Platform.OS === 'ios' && <LiveActivitySetting />}
           {Platform.OS === 'android' && (
             <SettingsRow
               title="Daimi vaxt göstəricisi"

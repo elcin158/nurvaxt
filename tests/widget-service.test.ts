@@ -1,4 +1,5 @@
 import { Platform } from 'react-native';
+import Widgets from '../modules/nurvaxt-widgets/src';
 import Alarm from '../modules/nurvaxt-alarm/src';
 import { readDays } from '../src/database/repository';
 import { defaultPreferences, usePreferences } from '../src/store/preferences';
@@ -6,6 +7,10 @@ import { synchronizeWidgets } from '../src/features/widgets/service';
 import { prayerDaySchema, type PrayerDay } from '../src/types/data';
 import dataset from '../data/verified/2026.json';
 
+jest.mock('../modules/nurvaxt-widgets/src', () => ({
+  __esModule: true,
+  default: { replaceWidgetPlan: jest.fn(async () => {}) },
+}));
 jest.mock('../modules/nurvaxt-alarm/src', () => ({
   __esModule: true,
   default: {
@@ -70,8 +75,19 @@ test('failed IO is recoverable on the next synchronization', async () => {
 });
 
 test('unsupported platforms do not read the database or call native widget functions', async () => {
-  Platform.OS = 'ios';
+  Platform.OS = 'web';
   await synchronizeWidgets();
   expect(readDays).not.toHaveBeenCalled();
+  expect(Alarm!.replaceWidgetPlan).not.toHaveBeenCalled();
+});
+
+test('iOS publishes the selected city and clock format even with notifications disabled', async () => {
+  Platform.OS = 'ios';
+  await synchronizeWidgets();
+  expect(JSON.parse(jest.mocked(Widgets!.replaceWidgetPlan).mock.calls[0]![0])).toMatchObject({
+    location: 'Bakı',
+    timeFormat: '12',
+    days: [{ date: day.date }],
+  });
   expect(Alarm!.replaceWidgetPlan).not.toHaveBeenCalled();
 });

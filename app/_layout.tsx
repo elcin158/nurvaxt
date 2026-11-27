@@ -20,6 +20,7 @@ import {
 import { AppText, Button } from '../src/components/ui';
 import { useAppUpdateLifecycle } from '../src/features/app-updates/useAppUpdateLifecycle';
 import { UpdatePanel } from '../src/features/app-updates/UpdatePanel';
+import { trackLivePrayer } from '../src/features/widgets/liveActivity';
 import { synchronizeWidgets } from '../src/features/widgets/service';
 void SplashScreen.preventAutoHideAsync();
 const client = new QueryClient({ defaultOptions: { queries: { retry: 1 } } });
@@ -58,6 +59,11 @@ function Shell() {
   useEffect(() => {
     if (ready && hydrated) void synchronizeWidgets().catch(() => {});
   }, [ready, hydrated, city, timeFormat]);
+  useEffect(() => {
+    if (Platform.OS === 'ios' && ready && hydrated && onboarded) {
+      return trackLivePrayer(city, timeFormat, reminders.ongoingCountdown);
+    }
+  }, [ready, hydrated, onboarded, city, timeFormat, reminders.ongoingCountdown]);
   const remindersEnabled = reminders.enabled;
   useEffect(() => {
     if (ready && hydrated && remindersEnabled) void promptExactAccessOnce();

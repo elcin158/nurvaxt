@@ -1,4 +1,5 @@
 import { Platform } from 'react-native';
+import AppleWidgets from '../../../modules/nurvaxt-widgets/src';
 import Alarm from '../../../modules/nurvaxt-alarm/src';
 import { bundledDatasets, PRAYER_DB_BUNDLE } from '../../database/bundled';
 import { readDays } from '../../database/repository';
@@ -8,7 +9,8 @@ import { createWidgetPlan } from './domain';
 
 let queue = Promise.resolve();
 async function synchronize() {
-  if (Platform.OS !== 'android' || !Alarm?.replaceWidgetPlan) return;
+  const widgets = Platform.OS === 'android' ? Alarm : Platform.OS === 'ios' ? AppleWidgets : null;
+  if (!widgets?.replaceWidgetPlan) return;
   const { locationId } = usePreferences.getState();
   const ranges = bundledDatasets.map((dataset) => dataset.dateRange);
   const start = ranges.map((range) => range.start).sort()[0];
@@ -20,7 +22,7 @@ async function synchronize() {
   const prefs = usePreferences.getState();
   // The queued follow-up applies the new city; never overwrite it with an old IO result.
   if (prefs.locationId !== locationId) return;
-  await Alarm.replaceWidgetPlan(
+  await widgets.replaceWidgetPlan(
     JSON.stringify(
       createWidgetPlan(days, {
         bundle: PRAYER_DB_BUNDLE,
