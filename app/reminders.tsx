@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { Screen } from '../src/components/layout/Screen';
 import { ScreenHeader } from '../src/components/layout/ScreenHeader';
 import { AppText, Card, Chip } from '../src/components/ui';
+import { LiveActivitySetting } from '../src/features/widgets/LiveActivitySetting';
 import { SettingsRow, Toggle } from '../src/features/settings/SettingsRow';
 import { ReminderSoundSettings } from '../src/features/settings/ReminderSoundSettings';
 import { KerahatReminderSettings } from '../src/features/settings/KerahatReminderSettings';
@@ -87,6 +88,7 @@ export default function Reminders() {
             }
           />
         </SettingsRow>
+        {Platform.OS === 'ios' && <LiveActivitySetting />}
         {Platform.OS === 'android' && (
           <SettingsRow
             title="Daimi vaxt göstəricisi"

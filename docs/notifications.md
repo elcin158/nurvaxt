@@ -315,8 +315,13 @@ matching resource copies for native delivery.
 
 ## iOS
 
-At-time prayer notifications and in-app urgency labels also apply on iOS. The Android persistent
-status icon/foreground service is not exposed as an iOS setting; an iOS Live Activity is not implemented.
+At-time prayer notifications and in-app urgency labels also apply on iOS. On iOS 16.2 and
+later, **Canlı geri sayım** starts a Live Activity when NurVaxt is open and onboarding is
+complete. The Lock Screen and supported Dynamic Island models show the countdown to the
+current prayer deadline. iOS renders the timer while the phone is locked. When the app
+is active again, it selects the next deadline from the saved city's timetable.
+Small, medium and large Home Screen widgets share the city's timetable and use WidgetKit
+timelines to show the next prayer.
 
 Expo uses native UNUserNotificationCenter local date triggers. The app schedules the earliest
 60 requests, conservatively reserving room below Apple's historically documented 64-request

@@ -106,6 +106,7 @@ const config = {
       },
     ],
     './plugins/withNurvaxtAlarm',
+    './plugins/withNurvaxtIosWidgets',
     './plugins/withNurvaxtDevLauncherLifecycle',
     './plugins/withNurvaxtReleaseSigning',
     './plugins/withNurvaxtScreenFeatures',
