@@ -36,7 +36,7 @@ afterEach(() => {
 
 test('widgets synchronize even with notifications disabled and use the full bundled coverage', async () => {
   await synchronizeWidgets();
-  expect(readDays).toHaveBeenCalledWith('qmi-1', '2026-10-01', '2026-12-31');
+  expect(readDays).toHaveBeenCalledWith('qmi-1', '2026-10-01', '2027-12-31');
   expect(JSON.parse(jest.mocked(Alarm!.replaceWidgetPlan).mock.calls[0]![0])).toMatchObject({
     locationId: 'qmi-1',
     location: 'Bakı',

@@ -9,12 +9,17 @@ import { candidateIssues, type ImageCandidate } from './image-review';
 async function main() {
   const { values } = parseArgs({
     options: {
+      year: { type: 'string', default: '2026' },
       watch: { type: 'boolean' },
       force: { type: 'boolean' },
       locations: { type: 'string' },
       months: { type: 'string' },
     },
   });
+  const year = Number(values.year);
+  if (!Number.isInteger(year) || year < 2025 || year > 2100)
+    throw new Error('Provide a valid --year.');
+  const manifestPath = `data/sources/${year}.manifest.json`;
   const digest = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
   const atlasReference = 'data/review/evidence/plain-table-atlas.json';
   const atlasChecksum = digest(await readFile(atlasReference));
@@ -28,9 +33,7 @@ async function main() {
   const attempted = new Set<string>();
   try {
     do {
-      const sources: Dataset['sources'] = JSON.parse(
-        await readFile('data/sources/2026.manifest.json', 'utf8'),
-      );
+      const sources: Dataset['sources'] = JSON.parse(await readFile(manifestPath, 'utf8'));
       for (const source of sources) {
         if (values.locations && !values.locations.split(',').includes(source.locationId)) continue;
         if (values.months && !values.months.split(',').map(Number).includes(source.month)) continue;

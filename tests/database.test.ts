@@ -1,10 +1,11 @@
 import { spawnSync } from 'node:child_process';
 import dataset from '../data/verified/2026.json';
-import { PRAYER_DB_BUNDLE } from '../src/database/bundled';
-const mockState = { bundle: undefined as string | undefined, count: dataset.records.length };
+import { bundledDatasets, PRAYER_DB_BUNDLE } from '../src/database/bundled';
+const recordCount = bundledDatasets.reduce((sum, year) => sum + year.recordCount, 0);
+const mockState = { bundle: undefined as string | undefined, count: recordCount };
 const mockImport = jest.fn(async () => {
   mockState.bundle = PRAYER_DB_BUNDLE;
-  mockState.count = dataset.records.length;
+  mockState.count = recordCount;
 });
 const mockDelete = jest.fn(async () => {});
 const mockDb = {
@@ -74,7 +75,7 @@ test('shipped SQLite integrity, bundle id, coverage and indexed city/date lookup
     'python3',
     [
       '-c',
-      `import sqlite3\nc=sqlite3.connect('data/verified/prayer-times.db')\nassert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'\nassert c.execute('PRAGMA user_version').fetchone()[0]==1\nassert c.execute('PRAGMA journal_mode').fetchone()[0]=='delete'\nassert c.execute("SELECT value FROM metadata WHERE key='bundle'").fetchone()[0]=='${PRAYER_DB_BUNDLE}'\nassert c.execute('SELECT count(*) FROM prayer_days').fetchone()[0]==${dataset.records.length}\nassert c.execute("SELECT asr FROM prayer_days WHERE locationId='qmi-1' AND date='2026-10-08'").fetchone()[0]=='16:27'\nassert c.execute("SELECT fajr FROM prayer_days WHERE locationId='qmi-1' AND date='2026-11-01'").fetchone()[0]=='05:49'\nassert c.execute("SELECT fajr FROM prayer_days WHERE locationId='qmi-1' AND date='2026-12-01'").fetchone()[0]=='06:19'\nassert c.execute("SELECT midnight FROM prayer_days WHERE locationId='qmi-1' AND date='2026-12-31'").fetchone()[0]=='00:00'\nassert c.execute("SELECT count(*) FROM prayer_days WHERE date >= '2027-01-01'").fetchone()[0]==0\nassert 'INDEX' in c.execute("EXPLAIN QUERY PLAN SELECT * FROM prayer_days WHERE locationId='qmi-1' AND date BETWEEN '2026-10-01' AND '2026-12-31'").fetchone()[3]\n`,
+      `import sqlite3\nc=sqlite3.connect('data/verified/prayer-times.db')\nassert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'\nassert c.execute('PRAGMA user_version').fetchone()[0]==1\nassert c.execute('PRAGMA journal_mode').fetchone()[0]=='delete'\nassert c.execute("SELECT value FROM metadata WHERE key='bundle'").fetchone()[0]=='${PRAYER_DB_BUNDLE}'\nassert c.execute('SELECT count(*) FROM prayer_days').fetchone()[0]==${recordCount}\nassert c.execute("SELECT count(*) FROM prayer_days WHERE date >= '2026-01-01' AND date < '2027-01-01'").fetchone()[0]==${dataset.records.length}\nassert c.execute("SELECT asr FROM prayer_days WHERE locationId='qmi-1' AND date='2026-10-08'").fetchone()[0]=='16:27'\nassert c.execute("SELECT fajr FROM prayer_days WHERE locationId='qmi-1' AND date='2026-11-01'").fetchone()[0]=='05:49'\nassert c.execute("SELECT fajr FROM prayer_days WHERE locationId='qmi-1' AND date='2026-12-01'").fetchone()[0]=='06:19'\nassert c.execute("SELECT midnight FROM prayer_days WHERE locationId='qmi-1' AND date='2026-12-31'").fetchone()[0]=='00:00'\nassert c.execute("SELECT COUNT(*), MIN(days), MAX(days) FROM (SELECT COUNT(*) AS days FROM prayer_days WHERE date BETWEEN '2027-01-01' AND '2027-12-31' GROUP BY locationId)").fetchone()==(74,365,365)\nassert c.execute("SELECT fajr FROM prayer_days WHERE locationId='qmi-1' AND date='2027-01-01'").fetchone()[0]=='06:37'\nassert 'INDEX' in c.execute("EXPLAIN QUERY PLAN SELECT * FROM prayer_days WHERE locationId='qmi-1' AND date BETWEEN '2026-10-01' AND '2026-12-31'").fetchone()[3]\n`,
     ],
     { encoding: 'utf8' },
   );

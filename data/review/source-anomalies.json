@@ -13,5 +13,560 @@
     "reviewedAt": "2026-10-09",
     "reviewer": "Codex: full original and enlarged source rows inspected separately",
     "note": "The one-hour jump is present in the published source. Preserve 01:04; do not silently replace it with a calculated or neighboring value."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-11/5.jpg",
+    "sourceChecksum": "c3fbf85e9ef7e6b6fb2a1aa8c66675d126c2b33ba83aae80b28718b863b69b27",
+    "locationId": "qmi-11",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:48",
+      "2027-05-06": "12:48"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-14/5.jpg",
+    "sourceChecksum": "bd09361ab4921cb6fca68f9bb6136aa5d10fabc36d461f5cf467d68ad9781c52",
+    "locationId": "qmi-14",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:54",
+      "2027-05-06": "12:54"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-15/5.jpg",
+    "sourceChecksum": "f809be620744c29bee1faf6d887d3ccb2084ff5ee1b6afd010433380cfc2d26d",
+    "locationId": "qmi-15",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:53",
+      "2027-05-06": "12:53"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-2/5.jpg",
+    "sourceChecksum": "65eb90302cea2fec533a3c71cfa435f64801039fbd729f7cca9f3b6f7450efd0",
+    "locationId": "qmi-2",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:49",
+      "2027-05-06": "12:49"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-20/5.jpg",
+    "sourceChecksum": "9cacfae79a0b7a1315ccae89da2ee54a58cc917178468d1b69ca61f3718524c4",
+    "locationId": "qmi-20",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:51",
+      "2027-05-06": "12:51"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-21/5.jpg",
+    "sourceChecksum": "4c2bfd0a518cba9efbf0054fc68d10df464f41961401bcaebbe1d247d7be5c56",
+    "locationId": "qmi-21",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:54",
+      "2027-05-06": "12:54"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-22/5.jpg",
+    "sourceChecksum": "9eb9b8afff15dca0165972adc91ebaf7374c11dfb4287723238a2269e6cc2ea5",
+    "locationId": "qmi-22",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:50",
+      "2027-05-06": "12:50"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-25/5.jpg",
+    "sourceChecksum": "184dbff381b2d06a0fed6335ec7c1e7726e26100c735f48c5f606e0115a5b863",
+    "locationId": "qmi-25",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:51",
+      "2027-05-06": "12:51"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-29/5.jpg",
+    "sourceChecksum": "8c202c64a3c01ea7de68091fe0d87bf0acf59ac116177c39cadbe5a204774d56",
+    "locationId": "qmi-29",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:53",
+      "2027-05-06": "12:53"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-31/5.jpg",
+    "sourceChecksum": "aa14a478cf35e4e151f2391a8ff4c3bd79bad8db6d0cac177706b96365f863c0",
+    "locationId": "qmi-31",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:49",
+      "2027-05-06": "12:49"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-32/5.jpg",
+    "sourceChecksum": "b41cc000867778c30d0fd6fbf48afada7cdb13de5df237707cbb283701af1ccb",
+    "locationId": "qmi-32",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:55",
+      "2027-05-06": "12:55"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-36/5.jpg",
+    "sourceChecksum": "d97934deb5fd3ddf765ef197087c8805c1ea766798a51957b949869e9e89c924",
+    "locationId": "qmi-36",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:50",
+      "2027-05-06": "12:50"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-37/5.jpg",
+    "sourceChecksum": "cd56988af402e51044662a5e896608830ff0a34898087d66d1cc1d6e3b3f0776",
+    "locationId": "qmi-37",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:50",
+      "2027-05-06": "12:50"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-42/5.jpg",
+    "sourceChecksum": "c8ae5772443a734c2a1f4d0b2dc936c88ac5e603b6ea453beef679c17304890d",
+    "locationId": "qmi-42",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:49",
+      "2027-05-06": "12:48"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-44/5.jpg",
+    "sourceChecksum": "957a70a45c8ef615b300ffa94884abf3f47f9976f9ae43e836b72442a738b583",
+    "locationId": "qmi-44",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:55",
+      "2027-05-06": "12:55"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-47/5.jpg",
+    "sourceChecksum": "122b59af896aa747fcad9440ca35f2a5d74c0fde0555438dfdd2e3dd3b08c244",
+    "locationId": "qmi-47",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:53",
+      "2027-05-06": "12:53"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-5/5.jpg",
+    "sourceChecksum": "f0ff6a15c2c9bd04d7602a3e9da8542f61ab94be6d7d737f3305f346e3fc0465",
+    "locationId": "qmi-5",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:55",
+      "2027-05-06": "12:55"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-54/5.jpg",
+    "sourceChecksum": "eb8f2b4a8e5de5e8dc51b82755873e881d7cd463e980999528f32f32da5cbec3",
+    "locationId": "qmi-54",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:55",
+      "2027-05-06": "12:55"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-55/5.jpg",
+    "sourceChecksum": "605e073df2c231c901ae25431fbf9c9f1ad36d74403d78c0eaf9d406d5adc4de",
+    "locationId": "qmi-55",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:48",
+      "2027-05-06": "12:48"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-56/5.jpg",
+    "sourceChecksum": "8e159467bcfedcce313c48ccfb97cf642557e2bf666a260139f0e8550360a582",
+    "locationId": "qmi-56",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:53",
+      "2027-05-06": "12:53"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-57/5.jpg",
+    "sourceChecksum": "3b0c5506d7fb7a72eb39aa23e409336ddde7d9e9187a192dda1c2191fee431a9",
+    "locationId": "qmi-57",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:57",
+      "2027-05-06": "12:57"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-58/5.jpg",
+    "sourceChecksum": "33d341a83edf02427a1f26b64f7778e5c0051a07be4da4d2c0ef896e81c914fd",
+    "locationId": "qmi-58",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:49",
+      "2027-05-06": "12:49"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-59/5.jpg",
+    "sourceChecksum": "c9152427ecf09a9d2c6bc910d0940d46bbb4ba2f6034637a4e96f09d6f006a66",
+    "locationId": "qmi-59",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:49",
+      "2027-05-06": "12:49"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-60/5.jpg",
+    "sourceChecksum": "580a70b149e9985eee39735868401e43a18d43d7b4c1c21989b92d237fe7cf14",
+    "locationId": "qmi-60",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:54",
+      "2027-05-06": "12:54"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-62/5.jpg",
+    "sourceChecksum": "c88424409a51842689a8a56121e5e720e17504c20004f64c48ec2648d58ffacf",
+    "locationId": "qmi-62",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:48",
+      "2027-05-06": "12:48"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-64/5.jpg",
+    "sourceChecksum": "6efc02a95b39050dfa4268fb25a2fb17d99bf798c8b109335d4564590e6bccfd",
+    "locationId": "qmi-64",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:50",
+      "2027-05-06": "12:50"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-65/5.jpg",
+    "sourceChecksum": "01d780526b9a0b1c79f8ea938f2a45b60c085374e48cb965588f57b0900848f0",
+    "locationId": "qmi-65",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:49",
+      "2027-05-06": "12:49"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-68/5.jpg",
+    "sourceChecksum": "1d6c90f83b473f420300665ff8269b6b8d4f957b583f5ca2fd5d19a42dbf2ed7",
+    "locationId": "qmi-68",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:56",
+      "2027-05-06": "12:56"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-68/10.jpg",
+    "sourceChecksum": "dff626393dd2301cc3bd10bdeeafb3526b6265d7ff3b00d1b665b8893b2b32ff",
+    "locationId": "qmi-68",
+    "date": "2027-10-23",
+    "field": "midnight",
+    "publishedValue": "01:04",
+    "neighborValues": {
+      "2027-10-22": "00:04",
+      "2027-10-24": "00:04"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-7/5.jpg",
+    "sourceChecksum": "355e7dfc164914d634ffe4d2d609482e89df4d60606e773b9bd224605d1d0b55",
+    "locationId": "qmi-7",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:55",
+      "2027-05-06": "12:55"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-73/5.jpg",
+    "sourceChecksum": "a09d4038cbd0948052ecd31af556be8a12a24bf646b99cd126fa14d1b1c08a1e",
+    "locationId": "qmi-73",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:50",
+      "2027-05-06": "12:50"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-74/5.jpg",
+    "sourceChecksum": "45ad631743c88c71004bc346c9b7019b1794696dd52d0537384e271016c913cf",
+    "locationId": "qmi-74",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:51",
+      "2027-05-06": "12:51"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-75/5.jpg",
+    "sourceChecksum": "b9883d617671ef54b2e36ccdc79a7b1be8936ab4e95ce8d1c749ddfc75ff80e7",
+    "locationId": "qmi-75",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:58",
+      "2027-05-06": "12:58"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-8/5.jpg",
+    "sourceChecksum": "b6f2c7a82a16795704e299141cc896dd214180045d7cc73dd1fc604faad5915b",
+    "locationId": "qmi-8",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:51",
+      "2027-05-06": "12:51"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-80/5.jpg",
+    "sourceChecksum": "22d654c016f8231ef545a8f72108bd039f1866672258f158002d19d40f98a737",
+    "locationId": "qmi-80",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:49",
+      "2027-05-06": "12:49"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-81/5.jpg",
+    "sourceChecksum": "279a072aa18a38c78c73df0e41028765ea654ba34ec1c47bc1f319ac8e3a01bb",
+    "locationId": "qmi-81",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:49",
+      "2027-05-06": "12:49"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
+  },
+  {
+    "sourceReference": "data/sources/2027/qmi-82/5.jpg",
+    "sourceChecksum": "de04e5c6b721df22d3ba2682bff3c3e4aab7e163f982850644b35004a04110ed",
+    "locationId": "qmi-82",
+    "date": "2027-05-05",
+    "field": "dhuhr",
+    "publishedValue": "12:37",
+    "neighborValues": {
+      "2027-05-04": "12:49",
+      "2027-05-06": "12:49"
+    },
+    "reviewedAt": "2026-12-11",
+    "reviewer": "Codex source image review",
+    "note": "Published value confirmed against the original image and preserved."
   }
 ]

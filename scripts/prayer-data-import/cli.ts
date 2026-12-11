@@ -16,12 +16,13 @@ import { DateTime } from 'luxon';
 import { datasetSchema, type Dataset } from '../../src/types/data';
 import { validateDataset } from '../../src/services/validation';
 import { parseSourcePage, normalizeReview, RAW_LABELS, SOURCE_URL } from './parser';
-import { resolveCandidate } from './image-review';
+import { resolveCandidate, resolveSourceCrosscheck } from './image-review';
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     year: { type: 'string', default: '2026' },
     acquire: { type: 'boolean' },
+    'delay-seconds': { type: 'string', default: '40' },
     locations: { type: 'string' },
     months: { type: 'string' },
     resume: { type: 'boolean' },
@@ -80,7 +81,10 @@ async function readValidated(target = year) {
   );
   return data;
 }
-// QMİ robots.txt specifies a 40-second crawl delay. Do not parallelize acquisition.
+const delaySeconds = Number(values['delay-seconds']);
+if (!Number.isInteger(delaySeconds) || delaySeconds < 1 || delaySeconds > 86400)
+  throw new Error('--delay-seconds must be a whole number between 1 and 86400.');
+// Default to QMİ's published crawl delay. Requests remain sequential for all intervals.
 let lastRequest = 0;
 const requestMarker = join(root, 'data/sources/.qmi-last-request');
 async function fetchSource(url: string, init?: RequestInit) {
@@ -90,7 +94,7 @@ async function fetchSource(url: string, init?: RequestInit) {
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
   }
-  const wait = Math.max(0, 40_000 - (Date.now() - lastRequest));
+  const wait = Math.max(0, delaySeconds * 1000 - (Date.now() - lastRequest));
   if (wait) await new Promise((done) => setTimeout(done, wait));
   lastRequest = Date.now();
   await atomicWrite(requestMarker, String(lastRequest));
@@ -232,12 +236,15 @@ async function acquire() {
 async function importReviews() {
   if (values.review && values['review-dir'])
     throw new Error('Use --review or --review-dir, not both.');
-  const reviews = values['review-dir']
+  const reviewPaths = values['review-dir']
     ? (await readdir(resolve(root, values['review-dir'])))
         .filter((name) => name.endsWith('.review.json'))
         .sort()
         .map((name) => join(values['review-dir']!, name))
     : (values.review ?? [`data/review/baku-${year}-10.review.json`]);
+  const reviews = (await Promise.all(reviewPaths.map((path) => json(resolve(root, path))))).filter(
+    (review) => !values['review-dir'] || typeof review?.year !== 'number' || review.year === year,
+  );
   if (!reviews.length) throw new Error('No reviewed source files found.');
   const version = values.version ?? `${year}.10-baku.1`;
   const locations: { id: string }[] = await json(join(root, 'data/locations.json'));
@@ -249,26 +256,33 @@ async function importReviews() {
     manifest = (await json(datasetPath)).sources;
   }
   const normalized = await Promise.all(
-    reviews.map(async (path) => {
-      const result = normalizeReview(await json(resolve(root, path)), version);
-      if (result.review.method === 'ocr-glyph-crosscheck') {
+    reviews.map(async (review) => {
+      const result = normalizeReview(review, version);
+      if (result.review.method !== 'visual-transcription') {
         const evidenceBytes = await readFile(resolve(root, result.review.evidenceReference!));
         if (hash(evidenceBytes) !== result.review.evidenceChecksum)
           throw new Error('Image crosscheck evidence checksum mismatch');
         const evidence = JSON.parse(evidenceBytes.toString('utf8'));
-        const resolved = resolveCandidate(evidence.candidate, evidence.audit);
+        let checked;
+        if (result.review.method === 'ocr-glyph-crosscheck') {
+          const resolved = resolveCandidate(evidence.candidate, evidence.audit);
+          if (
+            hash(await readFile(resolve(root, resolved.candidate.atlasReference))) !==
+            resolved.candidate.atlasChecksum
+          )
+            throw new Error('Image glyph atlas checksum mismatch');
+          checked = { source: resolved.candidate, rows: resolved.rows };
+        } else {
+          const resolved = resolveSourceCrosscheck(evidence);
+          checked = { source: resolved.evidence, rows: resolved.rows };
+        }
         if (
-          hash(await readFile(resolve(root, resolved.candidate.atlasReference))) !==
-          resolved.candidate.atlasChecksum
-        )
-          throw new Error('Image glyph atlas checksum mismatch');
-        if (
-          resolved.candidate.sourceReference !== result.review.sourceReference ||
-          resolved.candidate.sourceChecksum !== result.review.sourceChecksum ||
-          resolved.candidate.locationId !== result.review.locationId ||
-          resolved.candidate.year !== year ||
-          resolved.candidate.month !== result.review.month ||
-          JSON.stringify(resolved.rows) !== JSON.stringify(result.review.rows)
+          checked.source.sourceReference !== result.review.sourceReference ||
+          checked.source.sourceChecksum !== result.review.sourceChecksum ||
+          checked.source.locationId !== result.review.locationId ||
+          checked.source.year !== year ||
+          checked.source.month !== result.review.month ||
+          JSON.stringify(checked.rows) !== JSON.stringify(result.review.rows)
         )
           throw new Error('Image crosscheck evidence does not match review');
       }
@@ -338,7 +352,7 @@ async function importReviews() {
       .map((n) => n.review.reviewedAt)
       .sort()
       .at(-1),
-    verification: normalized.some((n) => n.review.method === 'ocr-glyph-crosscheck')
+    verification: normalized.some((n) => n.review.method !== 'visual-transcription')
       ? 'visual-and-glyph-crosscheck'
       : 'visual-transcription',
     reviewer: [...new Set(normalized.map((n) => n.review.reviewer))].join('; '),
