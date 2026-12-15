@@ -17,14 +17,16 @@ npm run prayer:import -- --year 2026 --acquire --months 10,11,12 --resume
 
 Omit `--locations` for all 74 official options, or pass a comma-separated list of `qmi-*`
 IDs. The year and months must actually be offered by the official form. Requests are
-sequential, with the observed 40-second crawl delay persisted between runs. An exclusive
+sequential. The default interval is the published 40 seconds. For a shorter interval,
+pass `--delay-seconds 2` when starting or resuming acquisition. The last request
+timestamp is persisted between runs. An exclusive
 acquisition lock prevents concurrent jobs. `--resume` reuses archived HTML and previously
 manifested images only after checking their SHA-256; it also preserves the original Bakı
 seed reference. A source mismatch stops acquisition. A job interrupted with SIGKILL may
 leave a lock: first confirm that its recorded process is no longer running before removing
-that lock. Do not remove a live job's lock or lower the crawl delay.
+that lock. Do not remove a live job's lock.
 
-## Two supported image-review methods
+## Image-review methods
 
 `visual-transcription` records a complete monthly table whose individual source cells were
 visually transcribed/checked. The original Bakı reviews and the Abşeron October atlas review
@@ -40,7 +42,7 @@ image geometry is rejected. The decorative Bakı images retain their original vi
 ```bash
 # Install the offline image tools if missing; Tesseract's model is cached under /tmp.
 python3 -m pip install -r scripts/prayer-data-import/requirements.txt
-npm run prayer:candidates -- --watch
+npm run prayer:candidates -- --watch --year 2026
 python3 scripts/prayer-data-import/audit_montage.py --prefix /tmp/month-audit \
   data/candidates/qmi-4-2026-11.candidate.json
 ```
@@ -80,6 +82,20 @@ resolved values, source identity and exact row agreement. The dataset labels mix
 `visual-and-glyph-crosscheck`; it does not claim that every cell was manually transcribed.
 This is source-image verification, not independent religious-authority sign-off.
 
+For the complete 2027 import, `multi-reader-crosscheck` records fixed and adaptive
+glyph readings from the source cells, the archived classifier where available,
+and OCR readings. Conflicting valid readings require a corroborating OCR reading
+of the isolated cell or an explicit visual transcription from the original image.
+City, month, year and column headers were compared against checked references,
+with visual inspection of exceptions. The evidence files retain the source hash
+and readings used for every imported row. The importer resolves the stored
+evidence again and rejects any difference from the reviewed rows.
+
+```bash
+npm run prayer:import -- --year 2027 --review-dir data/review \
+  --months 1,2,3,4,5,6,7,8,9,10,11,12 --complete-scope --version 2027.all-regions.1 --dry-run
+```
+
 ## Normalize and publish the offline package
 
 Every review preserves the nine raw source labels separately from normalized field names.
@@ -104,8 +120,8 @@ npm run prayer:build-db -- --year 2026
 
 `--complete-scope` refuses to replace the package while any requested city/day is missing.
 Without `--locations`, it requires all official regions. `--dry-run` validates without changing
-the packaged dataset. Alternatively pass repeated `--review` paths. `--review-dir` includes
-only top-level `.review.json` files; keep it limited to the selected year. Existing year
+the packaged dataset. Alternatively pass repeated `--review` paths. `--review-dir` selects
+top-level `.review.json` files for the requested year. Existing year
 replacement requires `--replace` and archives the previous JSON by hash. The SQLite builder
 checks integrity and publishes all years atomically into `data/verified/prayer-times.db`; it
 also regenerates `src/database/bundled.ts`. Run it after every dataset change, before a release

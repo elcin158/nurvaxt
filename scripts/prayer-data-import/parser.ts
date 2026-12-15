@@ -127,7 +127,7 @@ export const reviewSchema = z
   .object({
     sourceReference: z.string(),
     sourceChecksum: z.string().regex(/^[a-f0-9]{64}$/),
-    method: z.enum(['visual-transcription', 'ocr-glyph-crosscheck']),
+    method: z.enum(['visual-transcription', 'ocr-glyph-crosscheck', 'multi-reader-crosscheck']),
     evidenceReference: z.string().optional(),
     evidenceChecksum: z
       .string()
@@ -143,7 +143,7 @@ export const reviewSchema = z
   })
   .refine(
     (review) =>
-      review.method !== 'ocr-glyph-crosscheck' ||
+      review.method === 'visual-transcription' ||
       Boolean(review.evidenceReference && review.evidenceChecksum),
     'Image crosscheck evidence is required',
   );

@@ -1,5 +1,9 @@
 import { readFileSync } from 'node:fs';
-import { candidateIssues, resolveCandidate } from '../scripts/prayer-data-import/image-review';
+import {
+  candidateIssues,
+  resolveCandidate,
+  resolveSourceCrosscheck,
+} from '../scripts/prayer-data-import/image-review';
 import { normalizeReview } from '../scripts/prayer-data-import/parser';
 const evidence = JSON.parse(
   readFileSync('data/review/evidence/qmi-4-2026-11.image-check.json', 'utf8'),
@@ -45,4 +49,18 @@ test('a correction differing from both independent readings requires a second vi
   const audit = structuredClone(evidence.audit);
   audit.resolutions.find((cell: { column: number }) => cell.column === 1).value = '18:33';
   expect(() => resolveCandidate(evidence.candidate, audit)).toThrow('second visual check');
+});
+
+test('the 2027 evidence requires isolated OCR or a visual reading when readers disagree', () => {
+  const evidence = JSON.parse(
+    readFileSync('data/review/evidence/qmi-1-2027-4.multi-reader-check.json', 'utf8'),
+  );
+  evidence.rows[0][1] = {
+    fixedGlyph: '04:56',
+    adaptiveGlyph: '04:56',
+    ocr: '04:55',
+  };
+  expect(() => resolveSourceCrosscheck(evidence)).toThrow('Unresolved source-image crosscheck');
+  evidence.rows[0][1].isolatedOcr = '04:56';
+  expect(resolveSourceCrosscheck(evidence).rows[0]?.values[0]).toBe('04:56');
 });
