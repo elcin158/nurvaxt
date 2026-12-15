@@ -9,7 +9,7 @@ const config = {
   userInterfaceStyle: 'automatic',
   icon: './assets/icon.png',
   ios: {
-    version: '1.0',
+    version: '1.1',
     bundleIdentifier: 'az.nurvaxt.app',
     supportsTablet: false,
     infoPlist: { CFBundleDisplayName: 'NurVaxt', ITSAppUsesNonExemptEncryption: false },
