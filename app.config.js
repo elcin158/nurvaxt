@@ -3,20 +3,20 @@
 const config = {
   name: 'NurVaxt',
   slug: 'nurvaxt',
-  version: '1.0.25',
+  version: '1.0.26',
   scheme: 'nurvaxt',
   orientation: 'portrait',
   userInterfaceStyle: 'automatic',
   icon: './assets/icon.png',
   ios: {
-    version: '1.0',
+    version: '1.1',
     bundleIdentifier: 'az.nurvaxt.app',
     supportsTablet: false,
     infoPlist: { CFBundleDisplayName: 'NurVaxt', ITSAppUsesNonExemptEncryption: false },
   },
   android: {
     package: 'az.nurvaxt.app',
-    versionCode: 30,
+    versionCode: 31,
     allowBackup: false,
     adaptiveIcon: {
       foregroundImage: './assets/adaptive-icon.png',

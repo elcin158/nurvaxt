@@ -17,6 +17,20 @@ export type ReleaseNotes = {
 // Never substitute these installed-release notes for an unknown future Play update.
 export const releases: readonly ReleaseNotes[] = [
   {
+    versionCode: 31,
+    version: '1.0.26',
+    date: '2026-12-15',
+    important: true,
+    items: [
+      {
+        icon: 'time-outline',
+        title: '2027-ci il üçün namaz vaxtları',
+        description:
+          'Azərbaycanın 74 şəhər və rayonu üçün QMİ-nin 2027-ci il namaz təqvimi əlavə edildi. İmsak və namaz vaxtlarına il boyu internet olmadan baxa bilərsiniz.',
+      },
+    ],
+  },
+  {
     versionCode: 30,
     version: '1.0.25',
     date: '2026-11-25',

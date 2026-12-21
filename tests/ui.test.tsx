@@ -33,8 +33,10 @@ jest.mock('../src/hooks/usePrayerDays', () => ({
     const city = require('../src/store/preferences').usePreferences(
       (state: { locationId: string }) => state.locationId,
     );
+    const previousYear = start < '2027-01-01' ? require('../data/verified/2026.json').records : [];
+    const newYear = end >= '2027-01-01' ? require('../data/verified/2027.json').records : [];
     return {
-      data: require('../data/verified/2026.json').records.filter(
+      data: [...previousYear, ...newYear].filter(
         (day: { date: string; locationId: string }) =>
           day.date >= start && day.date <= end && day.locationId === city,
       ),
@@ -69,6 +71,26 @@ test('home time rows are read-only and day navigation still updates the times', 
   await fireEvent.press(screen.getByLabelText('Növbəti gün'));
   expect(screen.getByLabelText('Günçıxma, 06:45')).toBeOnTheScreen();
   expect(screen.getByText(/06:45\s*–\s*07:30/)).toBeOnTheScreen();
+});
+
+test('home crosses into the 2027 timetable and reloads that day when the city changes', async () => {
+  jest.mocked(useToday).mockReturnValue('2026-12-31');
+  jest.mocked(useActiveClock).mockReturnValue(Date.parse('2026-12-31T05:00:00Z'));
+  await render(
+    <ThemeProvider>
+      <Home />
+    </ThemeProvider>,
+  );
+  expect(screen.getByText('Bu gün · 31 dekabr 2026')).toBeOnTheScreen();
+  expect(screen.getByLabelText('Sübh, 06:36')).toBeOnTheScreen();
+
+  await fireEvent.press(screen.getByLabelText('Növbəti gün'));
+  expect(screen.getByText('Sabah · 1 yanvar 2027')).toBeOnTheScreen();
+  expect(screen.getByLabelText('Sübh, 06:37')).toBeOnTheScreen();
+
+  await act(async () => usePreferences.getState().setLocation('qmi-20'));
+  expect(screen.getByText('Sabah · 1 yanvar 2027')).toBeOnTheScreen();
+  expect(screen.getByLabelText('Sübh, 06:51')).toBeOnTheScreen();
 });
 
 test('home follows the next prayer day at İşa and keeps that timetable across midnight', async () => {
@@ -276,9 +298,9 @@ test('sunrise, sunset and midnight are hidden until they are turned on', async (
   );
   expect(screen.getByLabelText('Günçıxma, 06:44')).toBeOnTheScreen();
 });
-test('day navigation reaches December then shows the missing-data state past coverage', async () => {
-  jest.mocked(useToday).mockReturnValue('2026-12-31');
-  jest.mocked(useActiveClock).mockReturnValue(Date.parse('2026-12-31T02:50:00Z'));
+test('day navigation reaches the end of 2027 and shows the missing-data state for 2028', async () => {
+  jest.mocked(useToday).mockReturnValue('2027-12-31');
+  jest.mocked(useActiveClock).mockReturnValue(Date.parse('2027-12-31T02:50:00Z'));
   const view = await render(
     <ThemeProvider>
       <Home />

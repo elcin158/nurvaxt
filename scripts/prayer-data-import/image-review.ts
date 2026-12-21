@@ -100,3 +100,61 @@ export function resolveCandidate(input: unknown, auditInput: unknown) {
   });
   return { candidate, audit, rows };
 }
+
+const sourceCrosscheckSchema = candidateSchema
+  .pick({
+    schemaVersion: true,
+    sourceReference: true,
+    sourceChecksum: true,
+    year: true,
+    month: true,
+    locationId: true,
+  })
+  .extend({
+    headerCheck: z.enum(['visual', 'template']),
+    rows: z.array(
+      z
+        .array(
+          z.object({
+            fixedGlyph: z.string(),
+            adaptiveGlyph: z.string(),
+            archivedGlyph: z.string().optional(),
+            ocr: z.string().optional(),
+            isolatedOcr: z.string().optional(),
+            visual: z.string().optional(),
+          }),
+        )
+        .length(10),
+    ),
+  });
+
+export function resolveSourceCrosscheck(input: unknown) {
+  const evidence = sourceCrosscheckSchema.parse(input);
+  if (evidence.rows.length !== DateTime.utc(evidence.year, evidence.month).daysInMonth)
+    throw new Error('Image crosscheck must cover a complete month');
+
+  const rows = evidence.rows.map((cells, index) => {
+    const day = index + 1;
+    const date = `${evidence.year}-${String(evidence.month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const values = cells.map(({ visual, isolatedOcr, ...readings }, column) => {
+      const valid = (text: string) =>
+        column === 0 ? text === String(day) : /^([01]\d|2[0-3]):[0-5]\d$/.test(text);
+      if (visual !== undefined) {
+        if (!valid(visual)) throw new Error(`Invalid visual transcription: ${date}/${column}`);
+        return visual;
+      }
+
+      const counts = new Map<string, number>();
+      for (const text of [...Object.values(readings), isolatedOcr]) {
+        if (text !== undefined && valid(text)) counts.set(text, (counts.get(text) ?? 0) + 1);
+      }
+      const ranked = [...counts].sort((a, b) => b[1] - a[1]);
+      const [value, count] = ranked[0] ?? ['', 0];
+      if (count < 2 || count === ranked[1]?.[1] || (ranked.length > 1 && isolatedOcr !== value))
+        throw new Error(`Unresolved source-image crosscheck: ${date}/${column}`);
+      return value;
+    });
+    return { date, values: values.slice(1) };
+  });
+  return { evidence, rows };
+}
